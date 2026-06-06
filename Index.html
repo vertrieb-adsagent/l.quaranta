@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[Marke] — Liegenschaftsservice Zürich</title>
+<meta name="description" content="Hauswartung, Reinigung, Gartenpflege, Winterdienst und Notfalldienst für Liegenschaften in Zürich. Diskret. Verlässlich. Rund um die Uhr.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ============================================
+     DESIGN TOKENS
+     ============================================ */
+  :root {
+    --bone: #F5F1EA;
+    --bone-2: #EFE9DD;
+    --ink: #1C1C1A;
+    --ink-soft: #2A2A26;
+    --stone: #9A958C;
+    --stone-light: #C8C2B5;
+    --copper: #B8623A;
+    --copper-deep: #8E4524;
+    --moss: #3D4A3B;
+    --moss-light: #5A6B58;
+
+    --ff-display: 'Fraunces', 'Times New Roman', serif;
+    --ff-body: 'Outfit', system-ui, sans-serif;
+
+    --max: 1440px;
+    --gutter: clamp(1.25rem, 4vw, 3rem);
+
+    --ease: cubic-bezier(.2,.7,.2,1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--ff-body);
+    background: var(--bone);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  /* Subtle paper grain background */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: .04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+  }
+
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+
+  ::selection { background: var(--copper); color: var(--bone); }
+
+  .container {
+    max-width: var(--max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ============================================
+     TYPE SYSTEM
+     ============================================ */
+  .eyebrow {
+    font-family: var(--ff-body);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--ff-display);
+    font-weight: 350;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+    font-variation-settings: "SOFT" 50, "opsz" 144;
+  }
+
+  h1 {
+    font-size: clamp(3.5rem, 9vw, 8.5rem);
+    line-height: 0.88;
+  }
+
+  h2 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 0.92;
+  }
+
+  h3 {
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
+  }
+
+  .italic { font-style: italic; font-variation-settings: "SOFT" 100, "opsz" 144; }
+
+  /* ============================================
+     NAVIGATION
+     ============================================ */
+  nav.top {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.5rem var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(180deg, rgba(245,241,234,.95) 0%, rgba(245,241,234,0) 100%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: padding .3s var(--ease);
+  }
+
+  .logo {
+    display: flex; align-items: center; gap: .6rem;
+    font-family: var(--ff-display);
+    font-size: 1.15rem;
+    letter-spacing: .02em;
+    font-weight: 400;
+  }
+  .logo .mark {
+    width: 28px; height: 28px;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    position: relative;
+  }
+  .logo .mark::after {
+    content: '';
+    position: absolute; inset: 6px;
+    background: var(--copper);
+    border-radius: 50%;
+  }
+
+  .nav-links { display: flex; gap: 2rem; align-items: center; font-size: .85rem; }
+  .nav-links a { transition: color .2s; }
+  .nav-links a:hover { color: var(--copper); }
+
+  .nav-cta {
+    padding: .55rem 1.25rem;
+    background: var(--ink);
+    color: var(--bone);
+    border-radius: 100px;
+    font-size: .8rem;
+    letter-spacing: .04em;
+    transition: all .25s var(--ease);
+  }
+  .nav-cta:hover { background: var(--copper); transform: translateY(-1px); }
+
+  @media (max-width: 768px) {
+    .nav-links a:not(.nav-cta) { display: none; }
+  }
+
+  /* ============================================
+     HERO
+     ============================================ */
+  .hero {
+    padding: 9rem var(--gutter) 4rem;
+    max-width: var(--max);
+    margin-inline: auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 3rem;
+    align-items: end;
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+  }
+
+  .hero-meta {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--stone-light);
+  }
+  .hero-meta .coords {
+    font-family: var(--ff-body);
+    font-size: .75rem;
+    letter-spacing: .12em;
+    color: var(--ink-soft);
+  }
+  .hero-meta .since {
+    font-family: var(--ff-display);
+    font-style: italic;
+    font-size: .95rem;
+    color: var(--stone);
+  }
+
+  .hero h1 .line { display: block; }
+  .hero h1 .accent {
+    color: var(--copper);
+    font-style: italic;
+    font-variation-settings: "SOFT" 100, "opsz" 144;
+  }
+
+  .hero-sub {
+    margin-top: 2.5rem;
+    max-width: 32ch;
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  .hero-ctas {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: .6rem;
+    padding: .95rem 1.6rem;
+    border-radius: 100px;
+    font-size: .88rem;
+    font-weight: 500;
+    letter-spacing: .02em;
+    transition: all .25s var(--ease);
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--bone);
+  }
+  .btn-primary:hover { background: var(--copper); transform: translateY(-2px); box-shadow: 0 10px 30px -10px rgba(184,98,58,.5); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+  .btn-ghost:hover { background: var(--ink); color: var(--bone); }
+
+  .arrow {
+    width: 16px; height: 16px;
+    transition: transform .25s var(--ease);
+  }
+  .btn:hover .arrow { transform: translateX(3px); }
+
+  .hero-image {
+    position: relative;
+    aspect-ratio: 4/5;
+    overflow: hidden;
+    border-radius: 4px;
+  }
+  .hero-image img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: contrast(1.02) saturate(.92);
+  }
+  .hero-image::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(28,28,26,0) 60%, rgba(28,28,26,.4) 100%);
+  }
+
+  .hero-image-badge {
+    position: absolute;
+    bottom: 1.5rem; left: 1.5rem;
+    background: var(--bone);
+    padding: .9rem 1.1rem;
+    border-radius: 3px;
+    font-size: .75rem;
+    letter-spacing: .08em;
+    z-index: 2;
+  }
+  .hero-image-badge strong {
+    display: block;
+    font-family: var(--ff-display);
+    font-weight: 400;
+    font-style: italic;
+    font-size: 1.2rem;
+    letter-spacing: 0;
+    color: var(--copper);
+  }
+
+  /* Marquee / ticker */
+  .ticker {
+    margin-top: 4rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--stone-light);
+    border-bottom: 1px solid var(--stone-light);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-track {
+    display: inline-flex; gap: 3rem;
+    animation: scroll 38s linear infinite;
+    font-family: var(--ff-display);
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--ink-soft);
+  }
+  .ticker-track span::before {
+    content: '◯';
+    margin-right: 3rem;
+    color: var(--copper);
+    font-style: normal;
+  }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ============================================
+     MANIFESTO
+     ============================================ */
+  .manifesto {
+    padding: 8rem var(--gutter);
+    max-width: var(--max);
+    margin-inline: auto;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  .manifesto p {
+    font-family: var(--ff-display);
+    font-size: clamp(1.75rem, 4vw, 3.25rem);
+    line-height: 1.2;
+    font-weight: 300;
+    max-width: 22ch;
+    margin-inline: auto;
+    letter-spacing: -0.015em;
+  }
+  .manifesto .em { font-style: italic; color: var(--copper); font-variation-settings: "SOFT" 100; }
+
+  /* ============================================
+     SERVICE INDEX
+     ============================================ */
+  .index-section {
+    background: var(--ink);
+    color: var(--bone);
+    padding: 6rem var(--gutter) 8rem;
+    position: relative;
+    z-index: 2;
+  }
+  .index-inner {
+    max-width: var(--max);
+    margin-inline: auto;
+  }
+  .index-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: end;
+    margin-bottom: 5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+  }
+  .index-header .eyebrow { color: var(--stone-light); }
+  .index-header h2 { color: var(--bone); }
+  .index-header p { color: var(--stone-light); max-width: 38ch; font-size: 1rem; }
+
+  @media (max-width: 768px) {
+    .index-header { grid-template-columns: 1fr; }
+  }
+
+  .index-list {
+    list-style: none;
+  }
+  .index-item {
+    display: grid;
+    grid-template-columns: 60px 1fr auto auto;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.75rem 0;
+    border-top: 1px solid rgba(255,255,255,.08);
+    transition: padding .35s var(--ease);
+    cursor: pointer;
+    position: relative;
+  }
+  .index-item:last-child { border-bottom: 1px solid rgba(255,255,255,.08); }
+  .index-item:hover { padding-left: 1.5rem; }
+  .index-item:hover .index-num { color: var(--copper); }
+  .index-item:hover .index-arrow { transform: translateX(0); opacity: 1; }
+  .index-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--copper);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform .35s var(--ease);
+  }
+  .index-item:hover::before { transform: scaleY(1); }
+
+  .index-num {
+    font-family: var(--ff-display);
+    font-size: 1.5rem;
+    color: var(--stone);
+    font-weight: 300;
+    transition: color .3s;
+  }
+  .index-title {
+    font-family: var(--ff-display);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 350;
+    letter-spacing: -0.01em;
+  }
+  .index-tag {
+    font-size: .75rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--stone-light);
+  }
+  .index-arrow {
+    font-size: 1.5rem;
+    color: var(--copper);
+    transform: translateX(-8px);
+    opacity: 0;
+    transition: all .35s var(--ease);
+  }
+
+  @media (max-width: 768px) {
+    .index-item { grid-template-columns: 40px 1fr; gap: 1rem; }
+    .index-tag, .index-arrow { display: none; }
+  }
+
+  /* ============================================
+     SERVICE DETAILS (alternating)
+     ============================================ */
+  .services {
+    padding: 8rem 0 4rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .service {
+    max-width: var(--max);
+    margin: 0 auto 7rem;
+    padding: 0 var(--gutter);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .service:nth-child(even) .service-media { order: -1; }
+
+  @media (max-width: 900px) {
+    .service { grid-template-columns: 1fr; gap: 2rem; }
+    .service:nth-child(even) .service-media { order: 0; }
+  }
+
+  .service-media {
+    position: relative;
+    aspect-ratio: 4/5;
+    overflow: hidden;
+    border-radius: 4px;
+  }
+  .service-media img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s var(--ease);
+    filter: contrast(1.02) saturate(.95);
+  }
+  .service:hover .service-media img { transform: scale(1.04); }
+
+  .service-num {
+    font-family: var(--ff-display);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--copper);
+    margin-bottom: 1.25rem;
+    display: flex; align-items: center; gap: .75rem;
+  }
+  .service-num::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--copper);
+  }
+
+  .service h3 {
+    margin-bottom: 1.5rem;
+    max-width: 14ch;
+  }
+  .service p.lead {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    margin-bottom: 1.75rem;
+    line-height: 1.6;
+    max-width: 40ch;
+  }
+  .service ul {
+    list-style: none;
+    border-top: 1px solid var(--stone-light);
+  }
+  .service ul li {
+    padding: .9rem 0;
+    border-bottom: 1px solid var(--stone-light);
+    font-size: .92rem;
+    color: var(--ink-soft);
+    display: flex; align-items: center; gap: .85rem;
+  }
+  .service ul li::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--copper);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ============================================
+     NOTFALL BANNER
+     ============================================ */
+  .notfall {
+    background: var(--copper);
+    color: var(--bone);
+    padding: 6rem var(--gutter);
+    position: relative;
+    overflow: hidden;
+    z-index: 2;
+  }
+  .notfall::before {
+    content: 'SOS';
+    position: absolute;
+    right: -2rem; top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--ff-display);
+    font-style: italic;
+    font-size: clamp(15rem, 30vw, 28rem);
+    font-weight: 300;
+    color: rgba(255,255,255,.07);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .notfall-inner {
+    max-width: var(--max);
+    margin-inline: auto;
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  @media (max-width: 900px) {
+    .notfall-inner { grid-template-columns: 1fr; }
+  }
+  .notfall .eyebrow { color: rgba(255,255,255,.7); }
+  .notfall h2 { color: var(--bone); margin: 1rem 0 1.5rem; }
+  .notfall p { max-width: 44ch; line-height: 1.6; opacity: .92; }
+  .notfall-phone {
+    display: block;
+    font-family: var(--ff-display);
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 350;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 1rem;
+    color: var(--bone);
+  }
+  .notfall-phone:hover { font-style: italic; }
+  .notfall-hours {
+    font-size: .85rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    opacity: .8;
+  }
+
+  /* ============================================
+     COVERAGE
+     ============================================ */
+  .coverage {
+    padding: 8rem var(--gutter);
+    max-width: var(--max);
+    margin-inline: auto;
+    position: relative;
+    z-index: 2;
+  }
+  .coverage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 5rem;
+  }
+  @media (max-width: 900px) {
+    .coverage-grid { grid-template-columns: 1fr; gap: 3rem; }
+  }
+  .coverage h2 { margin: 1rem 0 1.5rem; }
+  .coverage p { color: var(--ink-soft); max-width: 38ch; margin-bottom: 2rem; line-height: 1.6; }
+
+  .kreis-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--stone-light);
+    border: 1px solid var(--stone-light);
+  }
+  @media (max-width: 600px) {
+    .kreis-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .kreis {
+    background: var(--bone);
+    padding: 1.5rem 1rem;
+    text-align: center;
+    transition: all .25s;
+    cursor: default;
+  }
+  .kreis:hover { background: var(--ink); color: var(--bone); }
+  .kreis-num {
+    font-family: var(--ff-display);
+    font-size: 1.75rem;
+    font-weight: 350;
+    display: block;
+    margin-bottom: .25rem;
+  }
+  .kreis-name {
+    font-size: .7rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+  .kreis:hover .kreis-name { color: var(--stone-light); }
+
+  /* ============================================
+     VALUES STRIP
+     ============================================ */
+  .values {
+    background: var(--moss);
+    color: var(--bone);
+    padding: 5rem var(--gutter);
+    position: relative;
+    z-index: 2;
+  }
+  .values-inner {
+    max-width: var(--max);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+  }
+  @media (max-width: 768px) { .values-inner { grid-template-columns: 1fr; gap: 2.5rem; } }
+
+  .value h4 {
+    font-family: var(--ff-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.75rem;
+    color: var(--bone);
+    margin-bottom: 1rem;
+    font-variation-settings: "SOFT" 100;
+  }
+  .value h4::before {
+    content: '— ';
+    color: var(--copper);
+  }
+  .value p {
+    color: rgba(245,241,234,.78);
+    font-size: .92rem;
+    line-height: 1.6;
+    max-width: 32ch;
+  }
+
+  /* ============================================
+     CONTACT
+     ============================================ */
+  .contact {
+    padding: 8rem var(--gutter);
+    max-width: var(--max);
+    margin-inline: auto;
+    position: relative;
+    z-index: 2;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+  @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
+
+  .contact h2 { margin: 1.25rem 0 2rem; max-width: 18ch; }
+  .contact-form {
+    background: var(--bone-2);
+    padding: 2.5rem;
+    border-radius: 6px;
+  }
+  .field { margin-bottom: 1.5rem; }
+  .field label {
+    display: block;
+    font-size: .72rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: .5rem;
+  }
+  .field input, .field textarea, .field select {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--stone-light);
+    padding: .65rem 0;
+    font-family: var(--ff-body);
+    font-size: 1rem;
+    color: var(--ink);
+    transition: border-color .25s;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus {
+    outline: none;
+    border-bottom-color: var(--copper);
+  }
+  .field textarea { resize: vertical; min-height: 90px; }
+
+  /* ============================================
+     FOOTER
+     ============================================ */
+  footer {
+    background: var(--ink);
+    color: var(--bone);
+    padding: 5rem var(--gutter) 2rem;
+    position: relative;
+    z-index: 2;
+  }
+  .footer-inner {
+    max-width: var(--max);
+    margin-inline: auto;
+  }
+  .footer-mark {
+    font-family: var(--ff-display);
+    font-size: clamp(4rem, 12vw, 10rem);
+    line-height: 0.85;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+  .footer-mark .em { font-style: italic; color: var(--copper); font-variation-settings: "SOFT" 100; }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 2.5rem;
+    padding: 3rem 0;
+    border-top: 1px solid rgba(255,255,255,.12);
+  }
+  @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+
+  .footer-col h5 {
+    font-size: .7rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--stone-light);
+    margin-bottom: 1.25rem;
+    font-weight: 500;
+  }
+  .footer-col a, .footer-col p {
+    display: block;
+    color: var(--bone);
+    font-size: .9rem;
+    line-height: 1.7;
+    transition: color .2s;
+  }
+  .footer-col a:hover { color: var(--copper); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,.08);
+    font-size: .75rem;
+    color: var(--stone-light);
+    letter-spacing: .05em;
+  }
+  @media (max-width: 600px) {
+    .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+
+  /* ============================================
+     REVEAL ANIMATIONS
+     ============================================ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .9s var(--ease), transform .9s var(--ease);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+
+</style>
+</head>
+<body>
+
+<!-- =====================================================
+     NAVIGATION
+     ===================================================== -->
+<nav class="top">
+  <a href="#" class="logo">
+    <span class="mark"></span>
+    <span>[Marke]</span>
+  </a>
+  <div class="nav-links">
+    <a href="#leistungen">Leistungen</a>
+    <a href="#notfall">Notfall</a>
+    <a href="#gebiet">Gebiet</a>
+    <a href="#kontakt" class="nav-cta">Offerte anfordern</a>
+  </div>
+</nav>
+
+<!-- =====================================================
+     HERO
+     ===================================================== -->
+<section class="hero">
+  <div class="hero-meta">
+    <span class="coords">47.3769° N · 8.5417° E · ZÜRICH</span>
+    <span class="since italic">seit der ersten Liegenschaft</span>
+  </div>
+
+  <div class="hero-grid">
+    <div>
+      <h1 class="reveal">
+        <span class="line">Hauswartung</span>
+        <span class="line accent italic">mit Hand­schrift.</span>
+      </h1>
+      <p class="hero-sub reveal reveal-delay-1">
+        Wir betreuen Liegenschaften in Zürich so, wie wir unser eigenes Zuhause führen würden:
+        diskret, gewissenhaft, mit Auge fürs Detail.
+      </p>
+      <div class="hero-ctas reveal reveal-delay-2">
+        <a href="#kontakt" class="btn btn-primary">
+          Offerte anfordern
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#leistungen" class="btn btn-ghost">Leistungen entdecken</a>
+      </div>
+    </div>
+
+    <div class="hero-image reveal reveal-delay-1">
+      <!-- HERO IMAGE: classic Zürich apartment building / Altstadt facade -->
+      <img src="https://images.unsplash.com/photo-1565967511849-76a60a516170?w=1200&q=80&auto=format&fit=crop"
+           alt="Liegenschaft in Zürich" loading="eager">
+      <div class="hero-image-badge">
+        <strong>24 / 7</strong>
+        Notfall&shy;dienst Zürich
+      </div>
+    </div>
+  </div>
+
+  <!-- Ticker -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>Reparaturen</span>
+      <span>Reinigung</span>
+      <span>Gartenpflege</span>
+      <span>Winterdienst</span>
+      <span>Allgemeine Dienste</span>
+      <span>Notfälle 24/7</span>
+      <span>Reparaturen</span>
+      <span>Reinigung</span>
+      <span>Gartenpflege</span>
+      <span>Winterdienst</span>
+      <span>Allgemeine Dienste</span>
+      <span>Notfälle 24/7</span>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     MANIFESTO
+     ===================================================== -->
+<section class="manifesto">
+  <p class="reveal">
+    Eine Liegenschaft ist <span class="em italic">mehr als ein Gebäude</span>.
+    Sie ist das Zuhause Ihrer Mieter — und unser tägliches Versprechen.
+  </p>
+</section>
+
+<!-- =====================================================
+     SERVICE INDEX
+     ===================================================== -->
+<section class="index-section" id="leistungen">
+  <div class="index-inner">
+    <div class="index-header">
+      <div>
+        <span class="eyebrow">Inhaltsverzeichnis · 01 — 06</span>
+        <h2>Sechs Bereiche, <br>ein verlässlicher Standard.</h2>
+      </div>
+      <p>Vom kleinen Heizungs­ventil bis zur Schneeräumung um vier Uhr morgens: jede Aufgabe wird mit der gleichen Sorgfalt behandelt.</p>
+    </div>
+
+    <ul class="index-list">
+      <li class="index-item" data-target="#s1">
+        <span class="index-num">01</span>
+        <span class="index-title">Reparaturen &amp; Wartung</span>
+        <span class="index-tag">Sanitär · Heizung · Elektro</span>
+        <span class="index-arrow">→</span>
+      </li>
+      <li class="index-item" data-target="#s2">
+        <span class="index-num">02</span>
+        <span class="index-title">Reinigungs­dienste</span>
+        <span class="index-tag">Treppenhaus · Gemeinschaftsräume</span>
+        <span class="index-arrow">→</span>
+      </li>
+      <li class="index-item" data-target="#s3">
+        <span class="index-num">03</span>
+        <span class="index-title">Gartenpflege</span>
+        <span class="index-tag">Rasen · Hecken · Pflanzen</span>
+        <span class="index-arrow">→</span>
+      </li>
+      <li class="index-item" data-target="#s4">
+        <span class="index-num">04</span>
+        <span class="index-title">Winterdienst</span>
+        <span class="index-tag">Schneeräumung · Streudienst</span>
+        <span class="index-arrow">→</span>
+      </li>
+      <li class="index-item" data-target="#s5">
+        <span class="index-num">05</span>
+        <span class="index-title">Allgemeine Dienste</span>
+        <span class="index-tag">Kontrolle · Briefkasten · Beleuchtung</span>
+        <span class="index-arrow">→</span>
+      </li>
+      <li class="index-item" data-target="#s6">
+        <span class="index-num">06</span>
+        <span class="index-title">Notfalldienst</span>
+        <span class="index-tag">Rund um die Uhr · Zürich</span>
+        <span class="index-arrow">→</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- =====================================================
+     SERVICES — DETAILED
+     ===================================================== -->
+<section class="services">
+
+  <!-- 01 — Reparaturen -->
+  <article class="service" id="s1">
+    <div class="service-media reveal">
+      <!-- IMAGE: hands working on plumbing / heating -->
+      <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=900&q=80&auto=format&fit=crop"
+           alt="Reparatur an einer Heizung" loading="lazy">
+    </div>
+    <div class="service-text reveal reveal-delay-1">
+      <div class="service-num">01 · Reparaturen &amp; Wartung</div>
+      <h3>Das Stille, das funktioniert.</h3>
+      <p class="lead">
+        Kleinere Reparaturen erledigen wir umgehend selbst. Für Heizung, Sanitär und Elektrik
+        koordinieren wir geprüfte Partner in Zürich — und behalten dabei stets die Kontrolle.
+      </p>
+      <ul>
+        <li>Tropfende Hähne, Sicherungen, Türschliesser</li>
+        <li>Regelmässige Wartung von Heizungs­anlagen</li>
+        <li>Sanitär-Inspektionen &amp; Lecksuche</li>
+        <li>Beleuchtung in Allgemein­bereichen</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 02 — Reinigung -->
+  <article class="service" id="s2">
+    <div class="service-media reveal">
+      <!-- IMAGE: clean staircase / interior corridor -->
+      <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=900&q=80&auto=format&fit=crop"
+           alt="Sauberes Treppenhaus" loading="lazy">
+    </div>
+    <div class="service-text reveal reveal-delay-1">
+      <div class="service-num">02 · Reinigungs­dienste</div>
+      <h3>Ein erster Eindruck, jeden Tag.</h3>
+      <p class="lead">
+        Treppenhaus, Lift, Gemeinschafts­räume und Aussen­anlagen — wir reinigen
+        nach festem Plan und dokumentieren jeden Einsatz.
+      </p>
+      <ul>
+        <li>Treppenhaus­reinigung (wöchentlich oder nach Plan)</li>
+        <li>Waschküche, Veloraum, Keller, Trocknungs­raum</li>
+        <li>Fenster, Eingangs­bereich, Briefkasten­anlage</li>
+        <li>Aussen­anlagen &amp; Plätze</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 03 — Garten -->
+  <article class="service" id="s3">
+    <div class="service-media reveal">
+      <!-- IMAGE: hedge trimming / garden -->
+      <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=900&q=80&auto=format&fit=crop"
+           alt="Gepflegter Garten" loading="lazy">
+    </div>
+    <div class="service-text reveal reveal-delay-1">
+      <div class="service-num">03 · Gartenpflege</div>
+      <h3>Grünflächen mit Charakter.</h3>
+      <p class="lead">
+        Vom akkurat geschnittenen Rasen bis zur saison­gerechten Pflanzen­pflege.
+        Wir behandeln den Garten Ihrer Liegen­schaft wie eine Visitenkarte.
+      </p>
+      <ul>
+        <li>Rasen mähen, vertikutieren, düngen</li>
+        <li>Hecken- und Strauch­schnitt</li>
+        <li>Unkraut­entfernung ohne Chemie wenn möglich</li>
+        <li>Laub im Herbst, Pflanzen pflegen das ganze Jahr</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 04 — Winter -->
+  <article class="service" id="s4">
+    <div class="service-media reveal">
+      <!-- IMAGE: snowy path / winter -->
+      <img src="https://images.unsplash.com/photo-1551582045-6ec9c11d8697?w=900&q=80&auto=format&fit=crop"
+           alt="Schneeräumung Zürich" loading="lazy">
+    </div>
+    <div class="service-text reveal reveal-delay-1">
+      <div class="service-num">04 · Winterdienst</div>
+      <h3>Bevor der erste Mieter draussen ist.</h3>
+      <p class="lead">
+        Sichere Gehwege sind in Zürich Pflicht — und ein Versprechen an Ihre Mieter.
+        Wir räumen, streuen, dokumentieren. Verlässlich auch um 5:00 Uhr.
+      </p>
+      <ul>
+        <li>Schnee­räumung Gehwege, Zugänge, Parkplätze</li>
+        <li>Streudienst (Splitt oder Salz nach Vorgabe)</li>
+        <li>24/7-Bereitschaft November bis März</li>
+        <li>Dokumentation jedes Einsatzes</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 05 — Allgemein -->
+  <article class="service" id="s5">
+    <div class="service-media reveal">
+      <!-- IMAGE: mailboxes / building entrance -->
+      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=80&auto=format&fit=crop"
+           alt="Briefkasten­anlage" loading="lazy">
+    </div>
+    <div class="service-text reveal reveal-delay-1">
+      <div class="service-num">05 · Allgemeine Dienste</div>
+      <h3>Die hundert kleinen Dinge.</h3>
+      <p class="lead">
+        Kehrichttonnen rein­holen, Glüh­birnen wechseln, Briefkasten­schilder beschriften,
+        Aussen­beleuchtung prüfen. Wir kennen die Liste — und arbeiten sie ab.
+      </p>
+      <ul>
+        <li>Kehrichttonnen &amp; Recycling-Logistik</li>
+        <li>Briefkasten- und Türschilder</li>
+        <li>Allgemein­beleuchtung &amp; Notlichter</li>
+        <li>Regelmässige Kontroll­gänge</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 06 — Notfall -->
+  <article class="service" id="s6">
+    <div class="service-media reveal">
+      <!-- IMAGE: night urban scene / urgency -->
+      <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=900&q=80&auto=format&fit=crop"
+           alt="Notfall in der Nacht" loading="lazy">
+    </div>
+    <div class="service-text reveal reveal-delay-1">
+      <div class="service-num">06 · Notfalldienst</div>
+      <h3>Wenn die Uhr keine Rolle spielt.</h3>
+      <p class="lead">
+        Wasser­schaden um 03:00? Heizungs­ausfall an Heilig­abend?
+        Eine Nummer, eine Antwort — und jemand vor Ort innert 60 Minuten in der Stadt Zürich.
+      </p>
+      <ul>
+        <li>Wasser­schäden &amp; Rohr­brüche</li>
+        <li>Heizungs­ausfall in der Winterzeit</li>
+        <li>Stromaus­fall, defekte Lift­anlagen</li>
+        <li>Erste Sicherung, dann Koordination</li>
+      </ul>
+    </div>
+  </article>
+
+</section>
+
+<!-- =====================================================
+     NOTFALL BANNER
+     ===================================================== -->
+<section class="notfall" id="notfall">
+  <div class="notfall-inner">
+    <div class="reveal">
+      <span class="eyebrow">Notfalldienst 24 / 7</span>
+      <h2>Eine Nummer, <br>wenn es brennt.</h2>
+      <p>
+        Wasser­schaden, Heizungs­ausfall, defekte Schliess­anlage — rufen Sie an.
+        Unser Bereitschafts­dienst ist in der Stadt Zürich innert 60 Minuten vor Ort.
+      </p>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <a href="tel:+41440000000" class="notfall-phone italic">+41 44 000 00 00</a>
+      <span class="notfall-hours">365 Tage · 24 Stunden</span>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     COVERAGE
+     ===================================================== -->
+<section class="coverage" id="gebiet">
+  <div class="coverage-grid">
+    <div class="reveal">
+      <span class="eyebrow">Einsatzgebiet</span>
+      <h2>Stadt Zürich, <br>Kreis 1 bis 12.</h2>
+      <p>
+        Wir betreuen Liegen­schaften in allen zwölf Stadtkreisen Zürichs sowie in
+        angrenzenden Gemeinden des unteren Limmattals auf Anfrage.
+      </p>
+      <a href="#kontakt" class="btn btn-ghost">
+        Verfügbarkeit prüfen
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+    <div class="kreis-grid reveal reveal-delay-1">
+      <div class="kreis"><span class="kreis-num">01</span><span class="kreis-name">Altstadt</span></div>
+      <div class="kreis"><span class="kreis-num">02</span><span class="kreis-name">Enge</span></div>
+      <div class="kreis"><span class="kreis-num">03</span><span class="kreis-name">Wiedikon</span></div>
+      <div class="kreis"><span class="kreis-num">04</span><span class="kreis-name">Aussersihl</span></div>
+      <div class="kreis"><span class="kreis-num">05</span><span class="kreis-name">Industrie</span></div>
+      <div class="kreis"><span class="kreis-num">06</span><span class="kreis-name">Unterstrass</span></div>
+      <div class="kreis"><span class="kreis-num">07</span><span class="kreis-name">Hottingen</span></div>
+      <div class="kreis"><span class="kreis-num">08</span><span class="kreis-name">Riesbach</span></div>
+      <div class="kreis"><span class="kreis-num">09</span><span class="kreis-name">Altstetten</span></div>
+      <div class="kreis"><span class="kreis-num">10</span><span class="kreis-name">Höngg</span></div>
+      <div class="kreis"><span class="kreis-num">11</span><span class="kreis-name">Oerlikon</span></div>
+      <div class="kreis"><span class="kreis-num">12</span><span class="kreis-name">Schwamendingen</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     VALUES STRIP
+     ===================================================== -->
+<section class="values">
+  <div class="values-inner">
+    <div class="value reveal">
+      <h4>Diskretion</h4>
+      <p>Wir bewegen uns in Ihren Liegen­schaften, als wären wir dort zuhause — leise, zuvor­kommend, unauffällig.</p>
+    </div>
+    <div class="value reveal reveal-delay-1">
+      <h4>Verlässlichkeit</h4>
+      <p>Jeder Einsatz wird geplant, ausgeführt und dokumentiert. Sie bekommen einen klaren Rapport, keine Ausreden.</p>
+    </div>
+    <div class="value reveal reveal-delay-2">
+      <h4>Detail</h4>
+      <p>Der Unterschied liegt in den kleinen Dingen: dem geraden Schnitt, der wieder funktionierenden Glühbirne, dem geräumten Eingang.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     CONTACT
+     ===================================================== -->
+<section class="contact" id="kontakt">
+  <div class="contact-grid">
+    <div class="reveal">
+      <span class="eyebrow">Kontakt</span>
+      <h2>Sprechen wir über Ihre Liegen­schaft.</h2>
+      <p style="color: var(--ink-soft); margin-bottom: 2rem; line-height: 1.6;">
+        Wir melden uns innert 24 Stunden mit einer ersten Einschätzung — kostenlos und unverbindlich.
+      </p>
+      <p style="margin-bottom: .75rem;"><strong style="font-family: var(--ff-display); font-style: italic; font-size: 1.25rem;">[Marke] AG</strong></p>
+      <p style="color: var(--ink-soft); font-size: .92rem; line-height: 1.7;">
+        Musterstrasse 00, 8000 Zürich<br>
+        kontakt@[marke].ch<br>
+        +41 44 000 00 00
+      </p>
+    </div>
+
+    <form class="contact-form reveal reveal-delay-1" onsubmit="event.preventDefault(); alert('Formular im Live-Build aktiv.');">
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" type="text" placeholder="Ihr Name" required>
+      </div>
+      <div class="field">
+        <label for="email">E-Mail</label>
+        <input id="email" type="email" placeholder="ihre@email.ch" required>
+      </div>
+      <div class="field">
+        <label for="adresse">Adresse der Liegenschaft</label>
+        <input id="adresse" type="text" placeholder="Strasse, PLZ Zürich">
+      </div>
+      <div class="field">
+        <label for="leistung">Gewünschte Leistung</label>
+        <select id="leistung">
+          <option>Komplette Hauswartung</option>
+          <option>Reparaturen &amp; Wartung</option>
+          <option>Reinigungs­dienste</option>
+          <option>Gartenpflege</option>
+          <option>Winterdienst</option>
+          <option>Notfalldienst</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="msg">Nachricht</label>
+        <textarea id="msg" placeholder="Erzählen Sie uns kurz von Ihrer Liegenschaft …"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+        Offerte anfordern
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- =====================================================
+     FOOTER
+     ===================================================== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-mark">
+      <span>[Marke]</span><span class="em italic">.</span>
+    </div>
+
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h5>Über</h5>
+        <p style="color: rgba(245,241,234,.7); max-width: 30ch;">
+          Liegenschafts­service mit Sitz in Zürich. Familien­geführt, lokal verankert,
+          rund um die Uhr für Sie da.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h5>Leistungen</h5>
+        <a href="#s1">Reparaturen</a>
+        <a href="#s2">Reinigung</a>
+        <a href="#s3">Gartenpflege</a>
+        <a href="#s4">Winterdienst</a>
+      </div>
+      <div class="footer-col">
+        <h5>Kontakt</h5>
+        <a href="tel:+41440000000">+41 44 000 00 00</a>
+        <a href="mailto:kontakt@marke.ch">kontakt@[marke].ch</a>
+        <p>Musterstrasse 00<br>8000 Zürich</p>
+      </div>
+      <div class="footer-col">
+        <h5>Rechtliches</h5>
+        <a href="#">Impressum</a>
+        <a href="#">Datenschutz</a>
+        <a href="#">AGB</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> [Marke] AG · Zürich, Schweiz</span>
+      <span class="italic" style="font-family: var(--ff-display);">— mit Hand­schrift gepflegt.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Smooth scroll on index items
+  document.querySelectorAll('.index-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const target = document.querySelector(item.dataset.target);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Hero reveal on load (in case it's already in viewport before observer fires)
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('in'));
+  });
+</script>
+
+</body>
+</html>
